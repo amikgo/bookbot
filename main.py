@@ -8,7 +8,6 @@ def main():
              sys.exit(1)
              
         book_path = sys.argv[1]
-        
         file_content = get_book_text(book_path)
         num_words = get_num_words(file_content)
         chars = get_chars_dict(file_content)
@@ -17,10 +16,15 @@ def main():
 
 
 def get_book_text(book_path):
-    with open(book_path) as f:
-        file_content = f.read()
+    try:
+        with open(book_path) as f:
+            file_content = f.read()
         
-        return file_content
+            return file_content
+    except:
+        print("Book Path is not correct")
+        sys.exit(1)
+
 
 def print_record(num_words, sorted_list, book_path):
     print("============ BOOKBOT ============")
